@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Email AI</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 8px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .High { color: red; font-weight: bold; }
+        .Medium { color: orange; }
+        .Low { color: green; }
+    </style>
+</head>
+<body>
+
+<h1>Smart Email AI Dashboard</h1>
+
+<table>
+    <tr>
+        <th>Sender</th>
+        <th>Subject</th>
+        <th>Category</th>
+        <th>Priority</th>
+    </tr>
+
+    {% for email in emails %}
+    <tr>
+        <td>{{ email.sender }}</td>
+        <td>{{ email.subject }}</td>
+        <td>{{ email.category }}</td>
+        <td class="{{ email.priority }}">{{ email.priority }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
